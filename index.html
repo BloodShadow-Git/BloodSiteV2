@@ -1,209 +1,34 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Минималистичный Лендинг</title>
-    <style>
-        /* Базовые настройки и сброс (Повтор и единство) */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f8fafc; /* Светлый фон */
-            color: #0f172a; /* Темный текст для контраста */
-            line-height: 1.6;
-        }
-
-        /* 12-колоночная сетка */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 20px;
-        }
-
-        /* Шапка (Z-pattern начало) */
-        header {
-            padding: 20px 0;
-            background-color: #ffffff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-
-        .header-content {
-            grid-column: span 12;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #0284c7; /* Акцентный цвет */
-        }
-
-        .nav-links a {
-            margin-left: 20px;
-            text-decoration: none;
-            color: #475569;
-            font-weight: 500;
-        }
-
-        /* Первый экран (Иерархия, Воздух, F/Z-pattern) */
-        .hero {
-            padding: 80px 0;
-            min-height: 60vh;
-            display: flex;
-            align-items: center;
-        }
-
-        .hero-text {
-            grid-column: 1 / 7; /* Левая часть */
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            line-height: 1.2;
-            margin-bottom: 20px; /* Близость: заголовок и текст ближе друг к другу */
-            color: #0f172a;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: #475569;
-            margin-bottom: 30px;
-        }
-
-        .btn-primary {
-            display: inline-block;
-            background-color: #0ea5e9;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            align-self: flex-start; /* Кнопка по размеру контента */
-            transition: background-color 0.3s;
-        }
-
-        .btn-primary:hover {
-            background-color: #0284c7;
-        }
-
-        .hero-image {
-            grid-column: 8 / 13; /* Правая часть */
-            background-color: #e2e8f0;
-            border-radius: 8px;
-            min-height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #94a3b8;
-            font-size: 1.2rem;
-        }
-
-        /* Блок преимуществ (Группировка) */
-        .features {
-            padding: 60px 0;
-            background-color: #ffffff;
-        }
-
-        .features h2 {
-            grid-column: span 12;
-            text-align: center;
-            font-size: 2.2rem;
-            margin-bottom: 40px;
-        }
-
-        .feature-item {
-            grid-column: span 4; /* 3 колонки */
-            padding: 20px;
-            background-color: #f8fafc;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
-
-        .feature-item h3 {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-            color: #0f172a;
-        }
-
-        .feature-item p {
-            color: #475569;
-            font-size: 0.95rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Магазин - Главная</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 0; background: #f4f4f9; color: #333; }
+    header { background: #0284c7; color: #fff; padding: 20px; text-align: center; }
+    nav { background: #0ea5e9; padding: 10px; text-align: center; }
+    nav a { color: #fff; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    main { padding: 20px; max-width: 800px; margin: 0 auto; background: #fff; min-height: 400px; }
+    footer { background: #1e293b; color: #fff; text-align: center; padding: 10px; margin-top: 20px; }
+  </style>
 </head>
 <body>
-
-    <header>
-        <div class="container grid">
-            <div class="header-content">
-                <div class="logo">BrandLogo</div>
-                <nav class="nav-links">
-                    <a href="#">О нас</a>
-                    <a href="#">Услуги</a>
-                    <a href="#">Контакты</a>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <section class="hero">
-        <div class="container grid">
-            <div class="hero-text">
-                <h1>Создаем эффективные решения для бизнеса</h1>
-                <p>Мы помогаем компаниям расти и развиваться с помощью современных веб-технологий и продуманного дизайна.</p>
-                <a href="#" class="btn-primary">Начать проект</a>
-            </div>
-            <div class="hero-image">
-                [ Иллюстрация / Фото ]
-            </div>
-        </div>
-    </section>
-
-    <section class="features">
-        <div class="container grid">
-            <h2>Почему выбирают нас</h2>
-            
-            <div class="feature-item">
-                <div class="feature-icon">⚡</div>
-                <h3>Скорость</h3>
-                <p>Быстрая загрузка и оптимизация процессов для максимальной производительности.</p>
-            </div>
-            
-            <div class="feature-item">
-                <div class="feature-icon">🛡️</div>
-                <h3>Надежность</h3>
-                <p>Безопасная архитектура и стабильная работа под любыми нагрузками.</p>
-            </div>
-            
-            <div class="feature-item">
-                <div class="feature-icon">💡</div>
-                <h3>Инновации</h3>
-                <p>Использование передовых технологий и нестандартных подходов к задачам.</p>
-            </div>
-        </div>
-    </section>
-
+  <header>
+    <h1>SHOP & INFO</h1>
+  </header>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="blog.html">Блог</a>
+    <a href="portfolio.html">Портфолио</a>
+  </nav>
+  <main>
+    <h2>Добро пожаловать в наш магазин и информационный портал!</h2>
+    <p>Качественные товары по доступным ценам. Нажмите на "Каталог" для просмотра товаров.</p>
+    <p>Также вы можете посетить наш блог или посмотреть портфолио.</p>
+  </main>
+  <footer>© 2025 Shop & Info</footer>
 </body>
 </html>

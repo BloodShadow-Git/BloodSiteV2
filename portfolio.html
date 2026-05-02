@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мое Портфолио</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 0; background: #f4f4f9; color: #333; }
+    header { background: #059669; color: #fff; padding: 20px; text-align: center; }
+    nav { background: #10b981; padding: 10px; text-align: center; }
+    nav a { color: #fff; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    section { padding: 20px; max-width: 800px; margin: 20px auto; background: #fff; border-radius: 5px; }
+    .skills ul { list-style: none; padding: 0; }
+    .skills li { display: inline-block; background: #e2e8f0; padding: 5px 10px; border-radius: 3px; margin: 5px; }
+    .portfolio-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+    .project { border: 1px solid #ccc; padding: 10px; border-radius: 5px; width: calc(33.333% - 20px); text-align: center; box-sizing: border-box; }
+    .project img { width: 100%; height: 100px; background: #eee; object-fit: cover; }
+    footer { background: #1e293b; color: #fff; text-align: center; padding: 10px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>МОЕ ПОРТФОЛИО</h1>
+  </header>
+  <nav>
+    <a href="index.html">На главную магазина</a>
+  </nav>
+  
+  <section class="about">
+    <h2>Обо мне</h2>
+    <p>Я начинающий веб-разработчик. Изучаю верстку, дизайн и JavaScript.</p>
+    <div class="skills">
+      <h3>Мои навыки:</h3>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2>Примеры работ</h2>
+    <div class="portfolio-grid">
+      <div class="project">
+        <img src="https://via.placeholder.com/150" alt="Проект 1">
+        <h3>Блог</h3>
+        <p>Семантическая верстка</p>
+      </div>
+      <div class="project">
+        <img src="https://via.placeholder.com/150" alt="Проект 2">
+        <h3>Магазин</h3>
+        <p>Многостраничный сайт</p>
+      </div>
+      <div class="project">
+        <img src="https://via.placeholder.com/150" alt="Проект 3">
+        <h3>Лендинг</h3>
+        <p>Адаптивный дизайн</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Связь: email@example.com</footer>
+</body>
+</html>
