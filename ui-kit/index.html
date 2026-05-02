@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>UI Kit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="../index.html" style="color: var(--primary); text-decoration: none;">← Вернуться на главную</a>
+  <h1>UI Kit Компоненты</h1>
+  
+  <section>
+    <h2>Кнопки</h2>
+    <button class="btn btn-primary">Primary Button</button>
+    <button class="btn btn-secondary">Secondary Button</button>
+    <button class="btn btn-primary" disabled>Disabled Button</button>
+  </section>
+
+  <section>
+    <h2>Модальное окно</h2>
+    <button class="btn btn-primary" id="openModalBtn">Открыть модальное окно</button>
+  </section>
+
+  <section>
+    <h2>Табы</h2>
+    <div class="tabs">
+      <button class="tab-btn active" data-target="tab1">Вкладка 1</button>
+      <button class="tab-btn" data-target="tab2">Вкладка 2</button>
+    </div>
+    <div id="tab1" class="tab-content active">Содержимое первой вкладки.</div>
+    <div id="tab2" class="tab-content">Содержимое второй вкладки.</div>
+  </section>
+
+  <section>
+    <h2>Аккордеон</h2>
+    <div class="accordion-item">
+      <div class="accordion-header">Раздел 1 <span>▼</span></div>
+      <div class="accordion-body">Текст раздела 1.</div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Раздел 2 <span>▼</span></div>
+      <div class="accordion-body">Текст раздела 2.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Карточки (Responsive Grid)</h2>
+    <div class="card-grid">
+      <div class="card">
+        <img src="https://via.placeholder.com/300x150" alt="Фото">
+        <h3>Товар 1</h3>
+        <p>Описание товара 1</p>
+        <button class="btn btn-primary" style="width: 100%">Купить</button>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x150" alt="Фото">
+        <h3>Товар 2</h3>
+        <p>Описание товара 2</p>
+        <button class="btn btn-primary" style="width: 100%">Купить</button>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x150" alt="Фото">
+        <h3>Товар 3</h3>
+        <p>Описание товара 3</p>
+        <button class="btn btn-primary" style="width: 100%">Купить</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="myModal">
+    <div class="modal-content">
+      <h2>Модальное окно</h2>
+      <p>Здесь можно разместить любую информацию.</p>
+      <button class="btn btn-secondary" id="closeModalBtn" style="margin-top: 15px;">Закрыть</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
