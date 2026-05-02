@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Практика: Продвинутый DOM</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f4f9; padding: 20px; color: #333; margin: 0; }
+    .container { max-width: 800px; margin: 0 auto; }
+    .task-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px; border: 2px solid #0284c7; }
+    h1 { color: #0284c7; text-align: center; }
+    h2 { color: #0284c7; margin-top: 0; }
+    button { padding: 8px 16px; background: #0284c7; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-right: 5px; margin-bottom: 5px; }
+    button:hover { background: #0369a1; }
+    .nav-link { display: inline-block; margin-bottom: 20px; color: #0284c7; text-decoration: none; font-weight: bold; }
+    
+    /* Анимации */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    /* Задание 1 */
+    .gallery-item { width: 80px; height: 80px; border-radius: 4px; transition: all 0.3s; cursor: pointer; display: inline-block; margin-right: 10px; margin-bottom: 10px; }
+    .gallery-item[data-category="green"] { background-color: #10b981; }
+    .gallery-item[data-category="blue"] { background-color: #38bdf8; }
+    .gallery-item[data-category="red"] { background-color: #ef4444; }
+    
+    /* Задание 2 & 4 & 5 */
+    input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-right: 10px; }
+    .list-item { background: #f1f5f9; padding: 10px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; animation: slideIn 0.3s ease; }
+    .created-card { background: #e0f2fe; padding: 15px; border-radius: 4px; cursor: pointer; transition: transform 0.3s, background 0.3s; animation: slideIn 0.3s ease; text-align: center; }
+    .created-card:hover { transform: scale(1.05); background: #bae6fd; }
+
+    /* Задание 6: Модалка */
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 1000; }
+    .modal.show { opacity: 1; visibility: visible; }
+    .modal-content { background: white; padding: 30px; border-radius: 8px; transform: scale(0.8); transition: transform 0.3s; text-align: center; }
+    .modal.show .modal-content { transform: scale(1); }
+
+    /* Задание 7: Табы */
+    .tab-btn { background: none; color: #64748b; border-bottom: 3px solid transparent; border-radius: 0; padding: 10px 20px; }
+    .tab-btn.active { color: #0284c7; border-bottom-color: #0284c7; }
+    .tab-content { display: none; padding: 15px 0; }
+    .tab-content.active { display: block; animation: slideIn 0.3s ease; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="nav-link">← На главную</a>
+    <h1>Продвинутый DOM: Практика</h1>
+
+    <!-- Задание 1 -->
+    <div class="task-card">
+      <h2>1. Галерея с фильтрацией</h2>
+      <div>
+        <button id="filterAll">Все</button>
+        <button id="filterGreen">Зелёные</button>
+        <button id="filterBlue">Синие</button>
+        <button id="filterRed">Красные</button>
+      </div>
+      <div id="galleryContainer" style="margin-top: 15px;">
+        <div class="gallery-item" data-category="green"></div>
+        <div class="gallery-item" data-category="blue"></div>
+        <div class="gallery-item" data-category="red"></div>
+        <div class="gallery-item" data-category="green"></div>
+      </div>
+    </div>
+
+    <!-- Задание 2 -->
+    <div class="task-card">
+      <h2>2. Админ-панель (Добавление/Удаление)</h2>
+      <button id="addAdminCard">+ Добавить карточку</button>
+      <div id="adminCardList" style="margin-top: 15px;">
+        <div class="list-item"><span>Карточка 1</span><button class="btn-del" style="background:#ef4444;">✕</button></div>
+      </div>
+    </div>
+
+    <!-- Задание 3 -->
+    <div class="task-card">
+      <h2>3. Игра-Кликер</h2>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <div style="background: #f1f5f9; padding: 15px; border-radius: 8px; text-align: center; min-width: 100px;">
+          <div>Очки</div>
+          <div id="scoreDisplay" style="font-size: 2em; font-weight: bold; color: #0284c7;">0</div>
+        </div>
+        <button id="clickerBtn" style="width: 80px; height: 80px; border-radius: 50%; font-size: 2em; transition: transform 0.1s;">👆</button>
+      </div>
+    </div>
+
+    <!-- Задание 4 -->
+    <div class="task-card">
+      <h2>4. Конструктор карточек</h2>
+      <div>
+        <input type="text" id="cardTitle" placeholder="Заголовок">
+        <button id="createCardBtn">Создать</button>
+      </div>
+      <div id="cardGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; margin-top: 15px;"></div>
+    </div>
+
+    <!-- Задание 5 -->
+    <div class="task-card">
+      <h2>5. Todo-список с анимациями</h2>
+      <div>
+        <input type="text" id="todoInput" placeholder="Новая задача...">
+        <button id="addTodoBtn">Добавить</button>
+      </div>
+      <div id="todoList" style="margin-top: 15px;"></div>
+    </div>
+
+    <!-- Задание 6 -->
+    <div class="task-card">
+      <h2>6. Фото-альбом (Модальное окно)</h2>
+      <div id="albumPreview">
+        <div class="gallery-item" style="background:#6366f1;"></div>
+        <div class="gallery-item" style="background:#8b5cf6;"></div>
+        <div class="gallery-item" style="background:#ec4899;"></div>
+      </div>
+    </div>
+
+    <!-- Задание 7 -->
+    <div class="task-card">
+      <h2>7. Таб-система</h2>
+      <div style="border-bottom: 2px solid #e2e8f0;">
+        <button class="tab-btn active" data-tab="tab1">Вкладка 1</button>
+        <button class="tab-btn" data-tab="tab2">Вкладка 2</button>
+        <button class="tab-btn" data-tab="tab3">Вкладка 3</button>
+      </div>
+      <div id="tab1" class="tab-content active">Содержимое первой вкладки.</div>
+      <div id="tab2" class="tab-content">Здесь находится содержимое второй вкладки.</div>
+      <div id="tab3" class="tab-content">А тут контент третьей вкладки.</div>
+    </div>
+
+  </div>
+
+  <!-- Модалка для задания 6 -->
+  <div class="modal" id="photoModal">
+    <div class="modal-content">
+      <h3 style="margin-top: 0; color: #0284c7;">Просмотр фото</h3>
+      <div id="modalPhoto" style="width: 200px; height: 200px; margin: 20px auto; border-radius: 8px;"></div>
+      <button id="closeModalBtn" style="background: #ef4444;">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    // --- 1. Фильтрация ---
+    function filterGallery(category) {
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.opacity = '1';
+          item.style.transform = 'scale(1)';
+        } else {
+          item.style.opacity = '0.2';
+          item.style.transform = 'scale(0.8)';
+        }
+      });
+    }
+    document.getElementById('filterAll').addEventListener('click', () => filterGallery('all'));
+    document.getElementById('filterGreen').addEventListener('click', () => filterGallery('green'));
+    document.getElementById('filterBlue').addEventListener('click', () => filterGallery('blue'));
+    document.getElementById('filterRed').addEventListener('click', () => filterGallery('red'));
+
+    // --- 2. Админ-панель ---
+    let adminCount = 1;
+    document.getElementById('addAdminCard').addEventListener('click', () => {
+      adminCount++;
+      const div = document.createElement('div');
+      div.className = 'list-item';
+      div.innerHTML = `<span>Карточка ${adminCount}</span><button class="btn-del" style="background:#ef4444;">✕</button>`;
+      div.querySelector('button').addEventListener('click', () => div.remove());
+      document.getElementById('adminCardList').appendChild(div);
+    });
+    // Обработчик для первой кнопки удаления
+    document.querySelector('.btn-del').addEventListener('click', function() {
+      this.parentElement.remove();
+    });
+
+    // --- 3. Кликер ---
+    let score = 0;
+    document.getElementById('clickerBtn').addEventListener('click', function(e) {
+      score++;
+      document.getElementById('scoreDisplay').textContent = score;
+      this.style.transform = 'scale(0.9)';
+      setTimeout(() => this.style.transform = 'scale(1)', 100);
+
+      // Летающий текст
+      const plus = document.createElement('div');
+      plus.textContent = '+1';
+      plus.style.cssText = `position: fixed; left: ${e.clientX}px; top: ${e.clientY}px; color: #0284c7; font-weight: bold; pointer-events: none; animation: slideIn 0.6s ease;`;
+      document.body.appendChild(plus);
+      setTimeout(() => plus.remove(), 600);
+    });
+
+    // --- 4. Конструктор карточек ---
+    document.getElementById('createCardBtn').addEventListener('click', () => {
+      const title = document.getElementById('cardTitle').value.trim();
+      if (!title) return;
+      const card = document.createElement('div');
+      card.className = 'created-card';
+      card.textContent = title;
+      card.addEventListener('click', () => card.remove());
+      document.getElementById('cardGrid').appendChild(card);
+      document.getElementById('cardTitle').value = '';
+    });
+
+    // --- 5. Todo ---
+    document.getElementById('addTodoBtn').addEventListener('click', () => {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const item = document.createElement('div');
+      item.className = 'list-item';
+      item.innerHTML = `<label style="display:flex; align-items:center; cursor:pointer;"><input type="checkbox" style="margin-right:10px;"><span class="task-text">${text}</span></label><button style="background:#ef4444; margin:0;">✕</button>`;
+      
+      item.querySelector('input').addEventListener('change', function() {
+        const span = item.querySelector('.task-text');
+        span.style.textDecoration = this.checked ? 'line-through' : 'none';
+        span.style.color = this.checked ? '#94a3b8' : '#333';
+      });
+
+      item.querySelector('button').addEventListener('click', () => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(30px)';
+        setTimeout(() => item.remove(), 300);
+      });
+
+      document.getElementById('todoList').appendChild(item);
+      input.value = '';
+    });
+
+    // --- 6. Модальное окно ---
+    const modal = document.getElementById('photoModal');
+    const modalPhoto = document.getElementById('modalPhoto');
+    document.querySelectorAll('#albumPreview .gallery-item').forEach(photo => {
+      photo.addEventListener('click', function() {
+        modalPhoto.style.background = this.style.background;
+        modal.classList.add('show');
+      });
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      modal.classList.remove('show');
+    });
+
+    // --- 7. Табы ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById(this.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
