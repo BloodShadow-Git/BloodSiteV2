@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Продвинутый DOM</title>
+  <style>
+    body { font-family: sans-serif; background: #f4f4f9; padding: 20px; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    h1, h2 { color: #0284c7; }
+    button { padding: 8px 16px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 5px; }
+    
+    /* Пример 1: classList */
+    .box-class { width: 100px; height: 100px; background: #dbeafe; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; border-radius: 4px; border: 2px solid #0284c7; }
+    .box-class.active { background: #0284c7; color: white; }
+    
+    /* Пример 2: Переходы и Трансформации */
+    .box-transform { width: 100px; height: 100px; background: #10b981; transition: all 0.4s ease; border-radius: 4px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; }
+    .box-transform:hover { transform: scale(1.2) rotate(15deg); background: #059669; }
+
+    /* Пример 3: Анимации */
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .box-animate { width: 100px; height: 100px; background: #f59e0b; border-radius: 4px; }
+    .anim-run { animation: slideIn 0.6s ease; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" style="color: #0284c7; font-weight: bold; text-decoration: none;">← На главную</a>
+    <h1>Основы продвинутого DOM</h1>
+    
+    <h2>1. Управление классами (classList)</h2>
+    <div id="classDemo" class="box-class">Текст</div>
+    <button id="btnToggleClass">Переключить класс</button>
+
+    <h2>2. Переходы и Трансформации (Hover)</h2>
+    <div class="box-transform">Наведи!</div>
+
+    <h2>3. CSS Анимации (@keyframes)</h2>
+    <div id="animDemo" class="box-animate"></div>
+    <button id="btnAnim" style="margin-top: 10px;">Запустить анимацию</button>
+  </div>
+
+  <script>
+    // 1. Управление классами
+    document.getElementById("btnToggleClass").addEventListener("click", () => {
+      document.getElementById("classDemo").classList.toggle("active");
+    });
+
+    // 3. Анимации
+    document.getElementById("btnAnim").addEventListener("click", () => {
+      const box = document.getElementById("animDemo");
+      box.classList.remove("anim-run");
+      void box.offsetWidth; // trigger reflow
+      box.classList.add("anim-run");
+    });
+  </script>
+</body>
+</html>
