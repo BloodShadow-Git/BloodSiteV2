@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Задания - Практика</title>
+  <style>
+    /* Базовые стили */
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; transition: background-color 0.3s, color 0.3s; margin: 0; padding: 0; }
+    .container { max-width: 800px; margin: 40px auto; padding: 20px; }
+    h1 { text-align: center; }
+    .task { background-color: #ffffff; border: 2px solid #0ea5e9; border-radius: 12px; padding: 20px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    
+    /* Темы */
+    body.light-theme { background-color: #f4f4f9; color: #0c2d57; }
+    body.dark-theme { background-color: #1e293b; color: #e2e8f0; }
+    body.dark-theme .task { background-color: #334155; border-color: #38bdf8; }
+
+    /* Кнопки */
+    button { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin: 5px; }
+    .btn-primary { background-color: #0ea5e9; color: white; }
+    .btn-success { background-color: #10b981; color: white; }
+    .btn-danger { background-color: #dc2626; color: white; }
+
+    /* TODO лист */
+    #todoList { list-style: none; padding: 0; margin-top: 15px; }
+    .todo-item { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-bottom: 1px solid #e0f2fe; }
+    body.dark-theme .todo-item { border-bottom-color: #475569; }
+    .todo-item span { flex: 1; margin-left: 10px; }
+    .todo-item.done span { text-decoration: line-through; color: #94a3b8; }
+    
+    input[type="text"] { padding: 8px; width: 60%; border: 1px solid #0ea5e9; border-radius: 4px; }
+    .nav-link { display: inline-block; margin-bottom: 20px; color: #0ea5e9; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body class="light-theme">
+  <div class="container">
+    <a href="index.html" class="nav-link">← Вернуться на главную</a>
+    <h1>Практика JavaScript</h1>
+
+    <!-- Задание 1: Счётчик -->
+    <div class="task">
+      <h2>📊 Задание 1: Счётчик</h2>
+      <div style="text-align: center;">
+        <p id="counterDisplay" style="font-size: 3rem; color: #0ea5e9; margin: 10px 0; font-weight: bold;">0</p>
+        <button id="decreaseBtn" class="btn-danger">− Уменьшить</button>
+        <button id="increaseBtn" class="btn-success">+ Увеличить</button>
+        <button id="resetBtn" class="btn-primary">Сброс</button>
+      </div>
+    </div>
+
+    <!-- Задание 2: Переключатель тем -->
+    <div class="task">
+      <h2>🎨 Задание 2: Переключатель тем</h2>
+      <p>Изменение темы применяется ко всей странице.</p>
+      <button id="themeBtn" class="btn-primary">☀️ Светлая</button>
+    </div>
+
+    <!-- Задание 3: TODO лист -->
+    <div class="task">
+      <h2>✅ Задание 3: TODO лист</h2>
+      <div>
+        <input type="text" id="todoInput" placeholder="Добавить новую задачу...">
+        <button id="addTodoBtn" class="btn-success">Добавить</button>
+      </div>
+      <ul id="todoList"></ul>
+    </div>
+  </div>
+
+  <script>
+    // --- Задание 1: Счётчик ---
+    let count = 0;
+    let display = document.getElementById("counterDisplay");
+
+    document.getElementById("increaseBtn").addEventListener("click", function() {
+      count++;
+      display.textContent = count;
+    });
+
+    document.getElementById("decreaseBtn").addEventListener("click", function() {
+      if (count > 0) {
+        count--;
+        display.textContent = count;
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function() {
+      count = 0;
+      display.textContent = count;
+    });
+
+
+    // --- Задание 2: Переключатель тем ---
+    let isDark = false;
+    let themeBtn = document.getElementById("themeBtn");
+
+    themeBtn.addEventListener("click", function() {
+      isDark = !isDark;
+      if (isDark) {
+        document.body.classList.remove("light-theme");
+        document.body.classList.add("dark-theme");
+        themeBtn.textContent = "🌙 Тёмная";
+      } else {
+        document.body.classList.remove("dark-theme");
+        document.body.classList.add("light-theme");
+        themeBtn.textContent = "☀️ Светлая";
+      }
+    });
+
+
+    // --- Задание 3: TODO лист ---
+    let todoInput = document.getElementById("todoInput");
+    let addTodoBtn = document.getElementById("addTodoBtn");
+    let todoList = document.getElementById("todoList");
+
+    addTodoBtn.addEventListener("click", function() {
+      let taskText = todoInput.value.trim();
+      if (taskText === "") return;
+
+      let li = document.createElement("li");
+      li.className = "todo-item";
+
+      // Чекбокс
+      let checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.addEventListener("change", function() {
+        if (this.checked) {
+          li.classList.add("done");
+        } else {
+          li.classList.remove("done");
+        }
+      });
+
+      // Текст
+      let span = document.createElement("span");
+      span.textContent = taskText;
+
+      // Кнопка удаления
+      let deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Удалить";
+      deleteBtn.className = "btn-danger";
+      deleteBtn.addEventListener("click", function() {
+        li.remove();
+      });
+
+      li.appendChild(checkbox);
+      li.appendChild(span);
+      li.appendChild(deleteBtn);
+      
+      todoList.appendChild(li);
+      todoInput.value = ""; // Очистить поле
+    });
+  </script>
+</body>
+</html>
