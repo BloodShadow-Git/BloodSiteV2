@@ -28,7 +28,30 @@
     <h2>Добро пожаловать в наш магазин и информационный портал!</h2>
     <p>Качественные товары по доступным ценам. Нажмите на "Каталог" для просмотра товаров.</p>
     <p>Также вы можете посетить наш блог или посмотреть портфолио.</p>
+
+    <!-- Практический пример: Счётчик -->
+    <div style="margin-top: 30px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; text-align: center;">
+      <h3>Интерактивный счётчик</h3>
+      <p id="counter" style="font-size: 2em; font-weight: bold; margin: 10px 0; color: #0284c7;">0</p>
+      <button id="decreaseBtn" style="padding: 10px 20px; font-size: 1.2em; cursor: pointer; background: #e2e8f0; border: none; border-radius: 4px; margin: 5px;">-</button>
+      <button id="increaseBtn" style="padding: 10px 20px; font-size: 1.2em; cursor: pointer; background: #0ea5e9; color: white; border: none; border-radius: 4px; margin: 5px;">+</button>
+    </div>
   </main>
   <footer>© 2025 Shop & Info</footer>
+
+  <script>
+    let count = 0;
+    let counterDisplay = document.getElementById("counter");
+
+    document.getElementById("increaseBtn").addEventListener("click", function() {
+      count++;
+      counterDisplay.textContent = count;
+    });
+
+    document.getElementById("decreaseBtn").addEventListener("click", function() {
+      count--;
+      counterDisplay.textContent = count;
+    });
+  </script>
 </body>
 </html>
