@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Объекты JS</title>
+  <style>
+    body { font-family: sans-serif; background: #f4f4f9; padding: 20px; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+    h1 { color: #0284c7; }
+    .output-box { background: #e0f2fe; padding: 10px; margin: 10px 0; border-left: 4px solid #0284c7; font-family: monospace; white-space: pre-wrap; }
+    button { padding: 10px 15px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #0369a1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html">← На главную</a>
+    <h1>Работа с объектами JS</h1>
+    
+    <h2>Контакт</h2>
+    <button id="showContactBtn">Показать контакт</button>
+    <div id="contactOutput" class="output-box">Нажмите кнопку, чтобы увидеть контакт</div>
+
+    <h2>Каталог товаров</h2>
+    <button id="showCatalogBtn">Показать каталог</button>
+    <div id="catalogOutput" class="output-box">Нажмите кнопку, чтобы увидеть каталог</div>
+  </div>
+
+  <script>
+    // --- Пример: Контакт ---
+    let contact = {
+      name: "Сергей",
+      phone: "+7 900 123-45-67",
+      email: "sergey@example.com", // добавленное свойство
+      show: function() {
+        return this.name + ":\nТелефон: " + this.phone + "\nEmail: " + this.email;
+      }
+    };
+
+    document.getElementById("showContactBtn").addEventListener("click", function() {
+      document.getElementById("contactOutput").textContent = contact.show();
+    });
+
+    // --- Пример: Каталог товаров ---
+    let catalog = [
+      { title: "Тетрадь", price: 65 },
+      { title: "Карандаш", price: 20 },
+      { title: "Ручка", price: 30 }
+    ];
+
+    document.getElementById("showCatalogBtn").addEventListener("click", function() {
+      let output = "";
+      for (let product of catalog) {
+        output += product.title + " — " + product.price + "₽\n";
+      }
+      document.getElementById("catalogOutput").textContent = output;
+    });
+  </script>
+</body>
+</html>
