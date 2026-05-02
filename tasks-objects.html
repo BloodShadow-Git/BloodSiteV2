@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Практика: Объекты в JS</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #0f172a; margin: 0; padding: 0; }
+    .container { max-width: 800px; margin: 40px auto; padding: 20px; }
+    .task-card { background-color: #ffffff; border: 2px solid #0284c7; border-radius: 10px; padding: 20px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    h1 { text-align: center; color: #0284c7; }
+    h2 { color: #0284c7; margin-top: 0; }
+    button { padding: 8px 16px; background-color: #0284c7; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-bottom: 10px; }
+    button:hover { background-color: #0369a1; }
+    .output { background-color: #f8fafc; padding: 10px; border-left: 4px solid #0284c7; font-family: monospace; white-space: pre-wrap; margin-top: 10px; }
+    input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-right: 10px; }
+    .nav-link { display: inline-block; margin-bottom: 20px; color: #0284c7; text-decoration: none; font-weight: bold; }
+    
+    /* Карточка пользователя */
+    .user-profile { border: 1px solid #ccc; padding: 15px; border-radius: 8px; display: flex; align-items: center; gap: 15px; background: #fff; max-width: 300px; }
+    .user-avatar { width: 60px; height: 60px; border-radius: 50%; background: #e0e7ef; object-fit: cover; }
+    .user-info h3 { margin: 0 0 5px 0; color: #0f172a; font-size: 1.2rem; }
+    .user-info p { margin: 0; color: #475569; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="nav-link">← Вернуться на главную</a>
+    <h1>Практика: Объекты в JS</h1>
+
+    <!-- Задание 1: Контакт -->
+    <div class="task-card">
+      <h2>Задание 1: Объект «Контакт»</h2>
+      <button id="btnTask1">Показать информацию о контакте</button>
+      <div id="outTask1" class="output"></div>
+    </div>
+
+    <!-- Задание 2: Каталог товаров -->
+    <div class="task-card">
+      <h2>Задание 2: Каталог товаров</h2>
+      <button id="btnTask2All">Показать все товары</button>
+      <br>
+      <input type="text" id="searchProduct" placeholder="Название товара...">
+      <button id="btnTask2Search">Найти</button>
+      <div id="outTask2" class="output"></div>
+    </div>
+
+    <!-- Задание 3: Карточка пользователя -->
+    <div class="task-card">
+      <h2>Задание 3: Карточка пользователя</h2>
+      <div class="user-profile" id="userProfile">
+        <img id="uAvatar" src="https://via.placeholder.com/60" alt="Avatar" class="user-avatar">
+        <div class="user-info">
+          <h3 id="uName">Загрузка...</h3>
+          <p id="uEmail">Загрузка...</p>
+        </div>
+      </div>
+      <div style="margin-top: 15px;">
+        <input type="text" id="newNameInput" placeholder="Новое имя...">
+        <button id="btnChangeName">Изменить имя</button>
+      </div>
+    </div>
+
+    <!-- Доп. задача: Копирование -->
+    <div class="task-card">
+      <h2>Доп. задача: Копирование объекта</h2>
+      <button id="btnTaskExtra">Выполнить копирование</button>
+      <div id="outTaskExtra" class="output"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- Задание 1: Контакт ---
+    const contact = {
+      name: "Иван Иванов",
+      phone: "+7 999 000-11-22",
+      email: "ivan@example.com",
+      showInfo: function() {
+        return `Имя: ${this.name} | Тел: ${this.phone} | Email: ${this.email}`;
+      }
+    };
+    document.getElementById("btnTask1").addEventListener("click", () => {
+      document.getElementById("outTask1").textContent = contact.showInfo();
+    });
+
+    // --- Задание 2: Каталог товаров ---
+    const products = [
+      { title: "Ноутбук", price: 50000 },
+      { title: "Мышка", price: 1500 },
+      { title: "Клавиатура", price: 3000 },
+      { title: "Монитор", price: 12000 }
+    ];
+    
+    document.getElementById("btnTask2All").addEventListener("click", () => {
+      let result = "Все товары:\n";
+      for (let item of products) {
+        result += `- ${item.title}: ${item.price} руб.\n`;
+      }
+      document.getElementById("outTask2").textContent = result;
+    });
+
+    document.getElementById("btnTask2Search").addEventListener("click", () => {
+      const q = document.getElementById("searchProduct").value.trim().toLowerCase();
+      if (!q) return;
+      const found = products.find(p => p.title.toLowerCase().includes(q));
+      if (found) {
+        document.getElementById("outTask2").textContent = `Найдено: ${found.title} - ${found.price} руб.`;
+      } else {
+        document.getElementById("outTask2").textContent = "Товар не найден.";
+      }
+    });
+
+    // --- Задание 3: Карточка пользователя ---
+    const user = {
+      name: "Алексей",
+      avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
+      email: "alex@example.com",
+      changeName: function(newName) {
+        this.name = newName;
+      }
+    };
+
+    function renderUser() {
+      document.getElementById("uName").textContent = user.name;
+      document.getElementById("uEmail").textContent = user.email;
+      document.getElementById("uAvatar").src = user.avatar;
+    }
+    
+    // Начальный рендер
+    renderUser();
+
+    document.getElementById("btnChangeName").addEventListener("click", () => {
+      const newName = document.getElementById("newNameInput").value.trim();
+      if (newName) {
+        user.changeName(newName);
+        renderUser();
+        document.getElementById("newNameInput").value = "";
+      }
+    });
+
+    // --- Доп. задача: Копирование ---
+    document.getElementById("btnTaskExtra").addEventListener("click", () => {
+      const original = { id: 1, role: "admin" };
+      const copy = { ...original };
+      
+      copy.role = "user"; // Меняем копию
+      
+      let out = `Оригинал: id=${original.id}, role=${original.role}\n`;
+      out += `Копия: id=${copy.id}, role=${copy.role}\n\n`;
+      out += "Вывод: Изменение копии не повлияло на оригинал (поверхностное копирование прошло успешно).";
+      
+      document.getElementById("outTaskExtra").textContent = out;
+    });
+  </script>
+</body>
+</html>
